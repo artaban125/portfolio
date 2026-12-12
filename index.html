@@ -173,7 +173,6 @@
     display: block;
     width: 100%;
     height: auto;
-    image-rendering: -webkit-optimize-contrast;
   }
   .zoom-badge {
     position: absolute;
@@ -735,7 +734,7 @@
     <div class="panel-body">
       <section>
         <h2><span class="no">01</span>프로젝트 개요</h2>
-        <div class="ov">
+        <div class="ov" style="grid-template-columns: 1fr 1.25fr;">
           <div>
             <p>“운동 끝나고 단백질 많고 5천원 이하로”처럼 <b>한 문장</b>을 입력하면 LLM이 영양·예산 조건을 추출하고, 추천 엔진이 최대 <b>63,832개</b> 조합을 평가해 <b>CU 상품 Top 5와 영양 합계</b>를 제안하는 서비스입니다.</p>
             <dl class="meta">
