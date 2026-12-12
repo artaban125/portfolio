@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이규남 포트폴리오</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  :root {
+    --ink: #172036; --sub: #56607a; --line: #dbe4f3;
+    --brand: #2563eb; --brand2: #3b82f6; --soft: #eaf2ff; --gold: #f2b636;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #fff;
+    width: 210mm;
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    color: var(--ink);
+    font-size: 8.1pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- page layout ---------- */
+  .page {
+    width: 210mm;
+    min-height: 296mm;
+    padding-bottom: 11mm;
+    position: relative;
+    break-after: page;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  @media print {
+    html, body {
+      width: 210mm;
+      height: auto;
+    }
+    .page {
+      height: 296.5mm;
+      overflow: visible;
+    }
+  }
+
+  /* ---------- header ---------- */
+  header {
+    background: linear-gradient(120deg, #2563eb 0%, #0ea5e9 100%); color: #fff;
+    padding: 6.5mm 12mm 5mm; display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  header .kicker { font-size: 7.5pt; letter-spacing: .18em; opacity: .75; font-weight: 700; }
+  header h1 { font-size: 21pt; line-height: 1.15; margin-top: 1mm; letter-spacing: -.01em; }
+  header .tag { font-size: 10pt; opacity: .92; margin-top: 1mm; }
+  header .right { text-align: right; font-size: 7.5pt; line-height: 1.55; }
+  header .right .proj { font-size: 16pt; font-weight: 700; line-height: 1; margin-bottom: 1.8mm; }
+  header .right a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+  header .right .muted { opacity: .75; }
+
+  main { padding: 4mm 12mm 0; }
+  section { margin-bottom: 3.4mm; }
+  h2 {
+    display: flex; align-items: baseline; gap: 2.5mm;
+    font-size: 12pt; color: var(--brand); padding-bottom: 1mm; margin-bottom: 2.2mm;
+    border-bottom: 1.6px solid var(--brand);
+  }
+  h2 .no { font-size: 8pt; color: #fff; background: var(--brand); border-radius: 3px; padding: .3mm 1.6mm; position: relative; top: -1px; }
+  h2 .w { margin-left: auto; font-size: 7pt; color: var(--sub); font-weight: 400; }
+  h3 { font-size: 9pt; color: var(--ink); margin-bottom: 1mm; }
+  b, strong { color: var(--ink); }
+  .hl { color: var(--brand2); font-weight: 700; }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 3.2mm; margin-bottom: .7mm; }
+  li::before { content: ""; position: absolute; left: .4mm; top: 2mm; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--brand2); }
+
+  .shot { border-radius: 3mm; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 1.2mm 3mm rgba(30,60,140,.16); background: #fff; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cap { font-size: 6.6pt; color: var(--sub); margin-top: .8mm; text-align: center; }
+
+  /* ---------- overview ---------- */
+  .ov { display: grid; grid-template-columns: 1fr 86mm; gap: 5mm; align-items: stretch; }
+  .ov p { margin-bottom: 1.6mm; }
+  .meta { display: grid; grid-template-columns: 13mm 1fr; row-gap: .6mm; font-size: 7.8pt; margin-bottom: 2mm; }
+  .meta dt { color: var(--sub); font-weight: 700; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm; }
+  .kpi { background: var(--soft); border-radius: 2mm; padding: 1.5mm 1mm; text-align: center; }
+  .kpi .v { font-size: 11pt; font-weight: 700; color: var(--brand); line-height: 1.2; }
+  .kpi .l { font-size: 6.4pt; color: var(--sub); line-height: 1.28; }
+  .ov .figure { position: relative; height: 100%; }
+  .ov .shot { position: absolute; inset: 0; }
+  .ov .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .ov .ovcap { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(17,24,48,.78)); color: #fff; font-size: 6.7pt; padding: 3.5mm 2.5mm 1.2mm; }
+
+  /* ---------- process / result ---------- */
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-bottom: 2.2mm; }
+  .step { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 2.2mm; padding: 2mm 2.2mm; margin-right: 4mm; }
+  .step:last-child { margin-right: 0; }
+  .step.mine { border-color: var(--brand2); background: var(--soft); }
+  .step .n { font-size: 6.5pt; font-weight: 700; color: var(--brand2); letter-spacing: .04em; }
+  .step .t { font-size: 8.4pt; font-weight: 700; line-height: 1.3; margin: .4mm 0 .7mm; }
+  .step .d { font-size: 6.8pt; color: var(--sub); line-height: 1.35; }
+  .step .who { position: absolute; top: 1.5mm; right: 1.8mm; font-size: 5.8pt; font-weight: 700; color: #fff; background: var(--brand2); border-radius: 1mm; padding: 0 1mm; }
+  .proc { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .fix { width: 100%; border-collapse: collapse; font-size: 7.3pt; }
+  .fix th { text-align: left; font-size: 6.8pt; color: var(--sub); font-weight: 700; border-bottom: 1px solid var(--line); padding: .6mm 1mm; }
+  .fix td { border-bottom: 1px solid var(--line); padding: .85mm 1mm; vertical-align: top; line-height: 1.36; }
+  .fix td:first-child { font-weight: 700; width: 34%; }
+
+  /* ---------- my part ---------- */
+  .mine-grid { display: grid; grid-template-columns: 1fr 58mm; gap: 5mm; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 2mm; }
+  .card { border-left: 1.2mm solid var(--brand2); background: #f6f9ff; border-radius: 0 2mm 2mm 0; padding: 1.8mm 2.8mm; }
+  .card h3 { display: flex; justify-content: space-between; align-items: baseline; }
+  .card h3 .m { font-size: 6.9pt; color: var(--brand2); font-weight: 700; }
+  .card li { font-size: 7.5pt; margin-bottom: .35mm; }
+  .side .shot img { height: auto; }
+  .lesson { margin-top: 2mm; border: 1px solid var(--brand2); border-radius: 2mm; padding: 1.8mm 2.6mm; font-size: 7.6pt; line-height: 1.45; }
+  .lesson b { color: var(--brand); }
+
+  .bars { margin-top: 2mm; background: var(--soft); border-radius: 2mm; padding: 1.8mm 2.4mm; }
+  .bars .bt { font-size: 7pt; font-weight: 700; color: var(--brand); margin-bottom: .8mm; }
+  .bar { display: grid; grid-template-columns: 27mm 1fr 9mm; align-items: center; gap: 1.5mm; font-size: 6.5pt; margin-bottom: .7mm; }
+  .bar .track { height: 2.2mm; background: #fff; border-radius: 1.1mm; overflow: hidden; display: block; }
+  .bar .fill { display: block; height: 100%; background: var(--brand2); border-radius: 1.1mm; }
+  .bar .fill.dim { background: #b9cff7; }
+  .bar .bv { text-align: right; }
+  .flow.res .step { padding-top: 2.2mm; margin-right: 2.6mm; }
+  .flow.res .step:last-child { margin-right: 0; }
+  .flow.res .step::after { display: none; }
+  .step .rv { font-size: 12.5pt; font-weight: 700; color: var(--brand); line-height: 1.2; margin: .5mm 0 .5mm; }
+  .pg { background: var(--soft); border-radius: 2mm; padding: 1.8mm 2.4mm; }
+  .pl { font-size: 6.8pt; color: var(--sub); font-weight: 700; margin: .8mm 0 .4mm; }
+  .pl:first-child { margin-top: 0; }
+  .pbar { display: grid; grid-template-columns: 26mm 1fr 18mm; gap: 1.5mm; align-items: center; font-size: 6.9pt; margin-bottom: .5mm; }
+  .pbar .tr { height: 2.4mm; background: #fff; border-radius: 1.2mm; overflow: hidden; display: block; }
+  .pbar .fl { display: block; height: 100%; background: var(--brand2); border-radius: 1.2mm; }
+  .pbar .fl.dim { background: #b9cff7; }
+  .pbar .v { text-align: right; font-size: 6.6pt; }
+  .mtag { font-size: 6pt; color: #fff; background: var(--brand2); border-radius: 1mm; padding: 0 1mm; margin-left: 1mm; vertical-align: 1px; }
+
+  footer {
+    position: absolute;
+    bottom: 4.5mm;
+    left: 12mm;
+    right: 12mm;
+    font-size: 6.5pt;
+    color: var(--sub);
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 1.2mm;
+    background: #fff;
+  }
+
+  /* ---------- cover (job-seeker portfolio & resume style) ---------- */
+  .cv-banner { height: 30mm; background:
+      radial-gradient(circle at 85% 20%, rgba(255,255,255,.14) 0 18mm, transparent 18.2mm),
+      radial-gradient(circle at 72% 110%, rgba(255,255,255,.08) 0 26mm, transparent 26.2mm),
+      linear-gradient(120deg, #2563eb 0%, #0ea5e9 100%);
+    color: #fff; padding: 6.5mm 12mm 0; position: relative; }
+  .cv-banner .kicker { font-size: 7.5pt; letter-spacing: .22em; opacity: .8; font-weight: 700; }
+  .cv-banner .bt { font-size: 9pt; opacity: .85; margin-top: 1mm; }
+  .cv-head { display: flex; gap: 6mm; align-items: flex-end; padding: 0 12mm; margin-top: -12mm; position: relative; }
+  .avatar { width: 28mm; height: 28mm; border-radius: 50%; background: var(--soft); border: 1.4mm solid #fff;
+    box-shadow: 0 1mm 3mm rgba(30,60,140,.2); overflow: hidden; flex: none; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+  .cv-name { padding-bottom: 0; position: relative; top: 1mm; }
+  .cv-name h1 { font-size: 22pt; line-height: 1.1; letter-spacing: -.01em; }
+  .cv-name h1 small { font-size: 10pt; color: var(--sub); font-weight: 400; margin-left: 2mm; letter-spacing: .04em; }
+  .cv-name .role { font-size: 10pt; color: var(--brand); font-weight: 700; margin-top: 1mm; }
+  .yrs { margin-left: auto; margin-bottom: 1mm; text-align: center; background: var(--soft); border: 1px solid var(--brand2); border-radius: 3mm; padding: 1.6mm 3.6mm; }
+  .yrs .v { font-size: 18pt; font-weight: 700; color: var(--brand); line-height: 1; }
+  .yrs .l { font-size: 6.6pt; color: var(--sub); margin-top: .6mm; }
+  .callout { margin: 3.5mm 12mm 0; background: #f6f9ff; border-left: 1.2mm solid var(--brand2); border-radius: 0 2mm 2mm 0; padding: 2.2mm 4mm; font-size: 8.8pt; line-height: 1.48; }
+  .callout .ic { color: var(--brand2); font-weight: 700; margin-right: 1.5mm; }
+
+  .cv-body { display: grid; grid-template-columns: 55mm 1fr; gap: 6mm; padding: 4mm 12mm 0; }
+  .side-blk { margin-bottom: 3mm; }
+  .side-blk h4 { font-size: 8.2pt; color: var(--brand); letter-spacing: .06em; border-bottom: 1px solid var(--line); padding-bottom: .7mm; margin-bottom: 1.4mm; }
+  .contact { display: grid; grid-template-columns: 14mm 1fr; row-gap: 1mm; font-size: 7.5pt; }
+  .contact dt { color: var(--sub); font-weight: 700; }
+  .contact a { color: var(--ink); text-decoration: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.1mm; }
+  .tags span { font-size: 6.8pt; background: var(--soft); color: var(--brand); border-radius: 1mm; padding: .3mm 1.6mm; font-weight: 600; }
+  .tags span.k { background: var(--brand2); color: #fff; }
+  .tl-s { font-size: 7.3pt; }
+  .tl-s .it { margin-bottom: 1.6mm; }
+  .tl-s .d { font-size: 6.5pt; color: var(--brand2); font-weight: 700; }
+  .tl-s .t { font-weight: 700; line-height: 1.32; }
+  .tl-s .s { font-size: 6.7pt; color: var(--sub); line-height: 1.32; }
+
+  .main h2 { font-size: 11.4pt; }
+  .about p { font-size: 8pt; line-height: 1.55; margin-bottom: 1.4mm; }
+  .career.clean { display: flex; flex-direction: column; gap: 1.4mm; }
+  .career.clean .job { padding-bottom: 1.2mm; border-bottom: 1px dashed var(--line); }
+  .career.clean .job:last-child { border-bottom: none; padding-bottom: 0; }
+  .career.clean .hd { display: flex; justify-content: space-between; align-items: baseline; }
+  .career.clean .hd b { font-size: 8.4pt; }
+  .career.clean .hd span { font-size: 6.9pt; color: var(--brand2); font-weight: 700; }
+  .career.clean .ro { font-size: 7.3pt; color: var(--sub); margin-top: .2mm; }
+
+  /* 3-column project cards on cover */
+  .projs3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.2mm; padding: 0.5mm 12mm 0; }
+  .pc { border: 1px solid var(--line); border-radius: 2.8mm; overflow: hidden; box-shadow: 0 1mm 2.5mm rgba(30,60,140,.10); background: #fff; display: flex; flex-direction: column; }
+  .pc .im { height: 21mm; position: relative; }
+  .pc .im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pc .im .no { position: absolute; left: 2mm; top: 2mm; font-size: 6.2pt; font-weight: 700; color: #fff; background: rgba(17,24,48,.76); border-radius: 1mm; padding: .25mm 1.4mm; letter-spacing: .04em; }
+  .pc .bd { padding: 2mm 2.6mm 2.2mm; display: flex; flex-direction: column; flex: 1; }
+  .pc h3 { font-size: 9.6pt; color: var(--brand); margin-bottom: .4mm; letter-spacing: -.01em; }
+  .pc .one { font-size: 7pt; color: var(--sub); margin-bottom: 1.4mm; line-height: 1.35; min-height: 5.8mm; }
+  .pc .mt { display: grid; grid-template-columns: 9.5mm 1fr; row-gap: .4mm; font-size: 6.7pt; margin-bottom: 1.5mm; }
+  .pc .mt dt { color: var(--sub); font-weight: 700; }
+  .pc .kp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1mm; margin-bottom: 1.5mm; margin-top: auto; }
+  .pc .kp div { background: var(--soft); border-radius: 1.4mm; text-align: center; padding: 1mm .3mm; }
+  .pc .kp .v { font-size: 8.8pt; font-weight: 700; color: var(--brand); line-height: 1.15; }
+  .pc .kp .l { font-size: 5.7pt; color: var(--sub); line-height: 1.2; }
+  .pc .lk { font-size: 6.6pt; border-top: 1px solid var(--line); padding-top: 1.1mm; display: flex; justify-content: space-between; }
+  .pc .lk a { color: var(--brand2); font-weight: 700; text-decoration: none; }
+  .pc .lk .pg2 { color: var(--sub); }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 : COVER / RESUME ==================== -->
+<div class="page">
+  <div class="cv-banner">
+    <div class="kicker">PORTFOLIO · RESUME</div>
+    <div class="bt">AI 모델 개발 · 데이터 · 서비스 통합</div>
+  </div>
+  <div class="cv-head">
+    <div class="avatar"><img src="knlee.jpg" alt="이규남 프로필 사진"></div>
+    <div class="cv-name">
+      <h1>이규남<small>AI ENGINEER</small></h1>
+      <div class="role">22년차 소프트웨어 개발자 · AI 엔지니어</div>
+    </div>
+    <div class="yrs"><div class="v">22년</div><div class="l">개발 경력<br>2000 ~ 2025</div></div>
+  </div>
+  <div class="callout"><span class="ic">“</span>보안·안정성이 핵심인 제품을 22년간 만든 경험으로 <b>데이터를 다듬고 모델을 실제 서비스까지 연결</b>하는 AI 엔지니어</div>
+
+  <div class="cv-body">
+    <aside>
+      <div class="side-blk">
+        <h4>CONTACT</h4>
+        <dl class="contact">
+          <dt>Email</dt><dd>artaban125@gmail.com</dd>
+          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/%EA%B7%9C%EB%82%A8-%EC%9D%B4-66593144a/">linkedin.com/in/규남-이</a></dd>
+          <dt>지역</dt><dd>서울특별시</dd>
+        </dl>
+      </div>
+      <div class="side-blk">
+        <h4>SKILLS</h4>
+        <div class="tags">
+          <span>MFC</span>
+          <span>C/C++</span>
+          <span>C#</span>
+          <span class="k">Python</span>
+          <span class="k">PyTorch</span>
+          <span class="k">YOLO11</span>
+          <span class="k">Scikit-learn</span>
+          <span class="k">FastAPI</span>
+          <span>Kotlin</span>
+          <span>SQL</span>
+        </div>
+      </div>
+      <div class="side-blk">
+        <h4>EDUCATION</h4>
+        <div class="tl-s">
+          <div class="it"><div class="d">2026.07 ~ 2026.12 (예정)</div><div class="t">동국대학교 AI 머신러닝 부트캠프 DAIVE 1기</div><div class="s">머신러닝·딥러닝·CV·LLM · MLOps 이수 및 팀 프로젝트</div></div>
+          <div class="it"><div class="d">1994.03 ~ 2001.02</div><div class="t">충남대학교 정보통신공학</div><div class="s">학사</div></div>
+        </div>
+      </div>
+      <div class="side-blk">
+        <h4>CERTIFICATE</h4>
+        <div class="tl-s">
+          <div class="it"><div class="t">정보처리기사</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <section class="about">
+        <h2>About Me</h2>
+        <p>인터넷뱅킹 보안, 보안 웹하드, DRM처럼 <b>높은 안정성과 보안이 요구되는 제품</b>을 22년간 설계·개발·운영했습니다. Win32·MFC 데스크톱부터 IOCP 서버, AWS 연동 서비스까지 다뤘고, 직전에는 DRM 에이전트 개발팀장으로 <b>국정원 보안적합성 검증 통과</b>를 이끌었습니다.</p>
+        <p>현재 동국대학교 AI 머신러닝 부트캠프(6개월 · 960시간)에서 <b>정형 데이터 분석·머신러닝부터 컴퓨터 비전, LLM 파인튜닝, MLOps 배포까지</b> AI 엔지니어링 전 과정을 이수하고 있으며, 팀 프로젝트에서 <b>데이터 파이프라인 구축·모델링·서비스 통합</b>을 주도했습니다.</p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="career clean">
+          <div class="job"><div class="hd"><b>(주)위즈베이스 · 수석연구원/팀장</b><span>2023 ~ 2025</span></div><div class="ro">DRM 솔루션 wizMSecu 에이전트 개발 · 국정원 보안적합성 검증 통과</div></div>
+          <div class="job"><div class="hd"><b>리걸테크(주) · 수석연구원</b><span>2019 ~ 2022</span></div><div class="ro">AWS 기반 데이터 백업 datashare PC 클라이언트 · 일본 출시</div></div>
+          <div class="job"><div class="hd"><b>(주)아이젝스 · 책임연구원/팀장</b><span>2015 ~ 2017</span></div><div class="ro">자산관리 솔루션 NetHelper 7.0 · 삼성전자 등 고객사 커스터마이징</div></div>
+          <div class="job"><div class="hd"><b>(주)지란지교소프트·시큐리티 · 책임연구원</b><span>2008 ~ 2015</span></div><div class="ro">보안 웹하드 OfficeHard VEX 클라이언트 단독 개발 · 금융감독원 등 납품</div></div>
+          <div class="job"><div class="hd"><b>(주)아이템베이 외 1곳 · 대리/과장</b><span>2006 ~ 2008</span></div><div class="ro">IOCP 기반 PG · 아이템 자동등록 · 메신저 서버 개발</div></div>
+          <div class="job"><div class="hd"><b>한컴위드 · 대리</b><span>2000 ~ 2006</span></div><div class="ro">인터넷뱅킹 보안 XecureWeb 클라이언트 · 은행 공인인증 서비스</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div style="padding:.3mm 12mm 0"><h2 style="margin-bottom:1.8mm">Projects</h2></div>
+  <div class="projs3">
+    <div class="pc">
+      <div class="im"><img src="top5-crop.png" style="object-position:50% 0%" alt="영양 편의점 추천 Top 5 화면"><span class="no">PROJECT 1 · LLM/VLM</span></div>
+      <div class="bd">
+        <h3>영양 편의점</h3>
+        <div class="one">한 문장으로 CU 편의점 상품 조합 Top 5와 영양 합계를 추천하는 서비스</div>
+        <dl class="mt"><dt>과정</dt><dd>KDT LLM · 팀 아이넷 4인 · 2026.11</dd><dt>역할</dt><dd><b>VLM 영양 DB · 추천 엔진 · 서비스 통합</b></dd></dl>
+        <div class="kp">
+          <div><div class="v">87.5%</div><div class="l">VLM 추출 정확도</div></div>
+          <div><div class="v">0.81초</div><div class="l">양자화 후 응답</div></div>
+          <div><div class="v">2,154개</div><div class="l">VLM 영양 DB</div></div>
+        </div>
+        <div class="lk"><a href="https://artaban125.github.io/pick_cu/">소개·데모 ↗</a><a href="https://github.com/nnujabes/Pick_CU">코드 ↗</a><span class="pg2">상세 p.2</span></div>
+      </div>
+    </div>
+
+    <div class="pc">
+      <div class="im"><img src="rip-console.png" style="object-position:100% 50%" alt="이안류 실시간 관제 콘솔"><span class="no">PROJECT 2 · CV</span></div>
+      <div class="bd">
+        <h3>이안류 긴급 알리미</h3>
+        <div class="one">해안 CCTV로 이안류 구역과 입수자를 동시에 찾아 안전요원에게 알리는 시스템</div>
+        <dl class="mt"><dt>과정</dt><dd>KDT CV · 팀 비버즈 4인 · 2026.09</dd><dt>역할</dt><dd><b>데이터셋 구축 · 이안류 학습</b> · C# 콘솔</dd></dl>
+        <div class="kp">
+          <div><div class="v">+80.4%</div><div class="l">미지 해변 Recall</div></div>
+          <div><div class="v">11,460장</div><div class="l">정제 Dataset v2</div></div>
+          <div><div class="v">30 FPS</div><div class="l">실시간 관제</div></div>
+        </div>
+        <div class="lk"><a href="https://artaban125.github.io/rip-current-alert/">소개·데모 ↗</a><a href="https://github.com/artaban125/rip-current-alert">코드 ↗</a><span class="pg2">상세 p.3</span></div>
+      </div>
+    </div>
+
+    <div class="pc">
+      <div class="im"><img src="restaurant-ui.png" style="object-fit:cover; object-position:50% 34%; transform:scale(1.04);" alt="서울 일반음식점 생존율 예측 서비스"><span class="no">PROJECT 3 · TABULAR ML</span></div>
+      <div class="bd">
+        <h3>Restaurant Survival</h3>
+        <div class="one">서울시 인허가 데이터 기반 음식점 1·3·5년 생존율 예측 및 DB 실측 비교 서비스</div>
+        <dl class="mt"><dt>과정</dt><dd>KDT ML · 팀 프로젝트 · 2026.08</dd><dt>역할</dt><dd><b>전처리·모델링 · FastAPI/DB · 서비스 통합</b></dd></dl>
+        <div class="kp">
+          <div><div class="v">53.7만건</div><div class="l">서울 인허가 데이터</div></div>
+          <div><div class="v">7개 핵심</div><div class="l">피처 중요도 최적화</div></div>
+          <div><div class="v">1·3·5년</div><div class="l">예측·실측 비교</div></div>
+        </div>
+        <div class="lk"><a href="https://github.com/artaban125/restaurant_survival">GitHub 코드 ↗</a><span class="pg2">상세 p.4</span></div>
+      </div>
+    </div>
+  </div>
+  <footer><span>이규남 · 포트폴리오</span><span>p.2 영양 편의점 · p.3 이안류 긴급 알리미 · p.4 Restaurant Survival</span></footer>
+</div>
+
+<!-- ==================== PAGE 2 : PROJECT 1 (영양 편의점) ==================== -->
+<div class="page">
+<header>
+  <div>
+    <div class="kicker">PORTFOLIO · LLM / VLM SERVICE</div>
+    <h1>영양 편의점</h1>
+    <div class="tag">한 문장으로 고르는 CU 편의점 영양 조합 추천 서비스</div>
+  </div>
+  <div class="right">
+    <div class="proj">Project 1</div>
+    <a href="https://artaban125.github.io/pick_cu/">artaban125.github.io/pick_cu</a> <span class="muted">(소개·데모 영상)</span><br>
+    <a href="https://github.com/nnujabes/Pick_CU">github.com/nnujabes/Pick_CU</a> <span class="muted">(코드)</span>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 1. 개요 ===== -->
+  <section>
+    <h2><span class="no">01</span>프로젝트 개요</h2>
+    <div class="ov">
+      <div>
+        <p>“운동 끝나고 단백질 많고 5천원 이하로”처럼 <b>한 문장</b>을 입력하면 LLM이 영양·예산 조건을 추출하고, 추천 엔진이 최대 <b>63,832개</b> 조합을 평가해 <b>CU 상품 Top 5와 영양 합계</b>를 제안하는 서비스입니다.</p>
+        <dl class="meta">
+          <dt>과정</dt><dd>K-Digital Training LLM 과정 팀 프로젝트 · 팀 아이넷 4인 · 2026.11</dd>
+          <dt>역할</dt><dd><b>VLM 영양 DB 구축 · 추천 엔진 설계 · 서비스 통합</b></dd>
+          <dt>기술</dt><dd>Python · Qwen2.5-VL · A.X 4.0 Light(LoRA·GGUF) · SQLite · FastAPI · React · pytest</dd>
+        </dl>
+        <div class="kpis">
+          <div class="kpi"><div class="v">85.8%</div><div class="l">조건 추출 정확도<br>(기본 62.5%)</div></div>
+          <div class="kpi"><div class="v">0.81초</div><div class="l">양자화 후 응답<br>14.7 → 5.2GB</div></div>
+          <div class="kpi"><div class="v">2,154개</div><div class="l">VLM 영양 DB<br>상품 수</div></div>
+          <div class="kpi"><div class="v">101개</div><div class="l">자동 시험<br>전부 통과</div></div>
+        </div>
+      </div>
+      <div class="figure">
+        <div class="shot"><img src="top5-crop.png" alt="문장 입력 후 Top 5 조합 추천 화면"><div class="ovcap">카테고리 선택 · 문장 입력 → AI 추천 조합 Top 5</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 결과 ===== -->
+  <section style="margin-top:4.5mm">
+    <h2><span class="no">02</span>프로젝트 결과</h2>
+    <div class="flow res">
+      <div class="step"><div class="n">조건 추출 정확도</div><div class="rv">+23.3%p</div><div class="d">기본 모델 62.5% → LoRA 파인튜닝 85.8%</div></div>
+      <div class="step"><div class="n">응답 속도</div><div class="rv">4.1배</div><div class="d">3.3초 → 0.81초 단축 (GGUF 양자화)</div></div>
+      <div class="step"><div class="n">모델 용량</div><div class="rv">−65%</div><div class="d">14.7GB → 5.2GB 경량화, 정확도 87.5% 유지</div></div>
+      <div class="step mine"><span class="who">담당</span><div class="n">영양 추출 정확도</div><div class="rv">87.5%</div><div class="d">원본 VLM 84.1% → 4-bit + 교차 검증</div></div>
+      <div class="step mine"><span class="who">담당</span><div class="n">무관 문장 차단</div><div class="rv">28 / 30</div><div class="d">프롬프트 규칙 적용, 정상 문장 손실 없음</div></div>
+    </div>
+    <div class="proc">
+      <div>
+        <h3>조건 추출 LLM (A.X 4.0 Light · test 240문장)</h3>
+        <div class="pg">
+          <div class="pl">정확도</div>
+          <div class="pbar"><span>기본 모델</span><span class="tr"><span class="fl dim" style="width:62.5%"></span></span><span class="v">62.5%</span></div>
+          <div class="pbar"><span>LoRA 4bit</span><span class="tr"><span class="fl" style="width:85.8%"></span></span><span class="v">85.8%</span></div>
+          <div class="pbar"><span><b>GGUF 양자화</b></span><span class="tr"><span class="fl" style="width:87.5%"></span></span><span class="v"><b>87.5%</b></span></div>
+          <div class="pl">응답 시간 · 용량 (낮을수록 우수)</div>
+          <div class="pbar"><span>LoRA 4bit</span><span class="tr"><span class="fl dim" style="width:100%"></span></span><span class="v">3.3s / 14.7GB</span></div>
+          <div class="pbar"><span><b>GGUF 양자화</b></span><span class="tr"><span class="fl" style="width:35.4%"></span></span><span class="v"><b>0.81s / 5.2GB</b></span></div>
+        </div>
+      </div>
+      <div>
+        <h3>VLM 영양값 추출 (표본 60건 라벨 대조) <span class="mtag">담당</span></h3>
+        <div class="pg">
+          <div class="pbar"><span>Qwen3-VL</span><span class="tr"><span class="fl dim" style="width:17.4%"></span></span><span class="v">17.4%</span></div>
+          <div class="pbar"><span>Qwen2.5-VL 원본</span><span class="tr"><span class="fl dim" style="width:84.1%"></span></span><span class="v">84.1%</span></div>
+          <div class="pbar"><span><b>4-bit + 교차 검증</b></span><span class="tr"><span class="fl" style="width:87.5%"></span></span><span class="v"><b>87.5%</b></span></div>
+        </div>
+        <table class="fix" style="margin-top:1.2mm">
+          <tr><th>개선 작업</th><th>효과</th></tr>
+          <tr><td>이중 추출 일치 + g·% 교차 검증</td><td>단순 형식 검사의 오추출 차단, 정확도 향상</td></tr>
+          <tr><td>비식품 24개 제외 · 유사 상품 중복 제거</td><td>추천 후보 2,130개 정제, Top 5 다양성 확보</td></tr>
+          <tr><td>무관 문장 프롬프트 규칙</td><td>무관 문장 <span class="hl">28/30</span> 차단, 정상 문장 정확도 유지</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 나의 참여 ===== -->
+  <section style="margin-top:4.5mm">
+    <h2><span class="no">03</span>나의 참여 내용</h2>
+    <div class="mine-grid">
+      <div class="cards">
+        <div class="card">
+          <h3>① VLM 영양 DB 구축 <span class="m">3,873장 → 2,154개 상품</span></h3>
+          <ul>
+            <li>Qwen2.5-VL 4-bit로 성분표에서 6대 영양소(열량·탄·단·지·당·나트륨)를 추출하고 SQLite DB 설계</li>
+            <li>JSON·표 변환 결과가 <b>일치할 때만 채택</b>하고 g·% 값을 교차 검증해 오추출 유입 차단</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>② 조합 추천 엔진 설계·구현 <span class="m">시험 37 + 검색 23개</span></h3>
+          <ul>
+            <li>카테고리 조합·예산 제약·가중치(영양 0.7 + 가격 0.3) 등 <b>23개 추천 규칙을 명세화</b>하고 테스트 코드로 고정</li>
+            <li>후보 수 최적화(50+30), 변형 상품 중복 제거, 비식품 제외를 적용해 추천 품질과 다양성 개선</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>③ 서비스 통합 · 품질 관리 <span class="m">API 시험 41개</span></h3>
+          <ul>
+            <li>LLM 추론·FastAPI·React 웹 모듈을 통합해 <b>문장 입력부터 Top 5 출력까지</b> E2E 파이프라인 검증</li>
+            <li>무관 문장 필터 프롬프트 실험 설계 및 반영, 전체 101개 자동화 테스트 통과 환경 구축</li>
+          </ul>
+        </div>
+      </div>
+      <div class="side">
+        <div class="shot"><img src="tooltip-crop.png" alt="상품의 6대 영양정보 표시"></div>
+        <div class="cap">구축한 영양 DB가 화면에 표시되는 모습</div>
+        <div class="lesson"><b>배운 점</b> — 모델 크기보다 <b>검증 가능한 파이프라인과 테스트</b>가 서비스 품질을 보장한다.</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>영양 편의점 · 팀 아이넷 (K-Digital Training)</span><span>VLM 정확도는 표본 60건 기준</span></footer>
+</div>
+
+<!-- ==================== PAGE 3 : PROJECT 2 (이안류 긴급 알리미) ==================== -->
+<div class="page">
+<header>
+  <div>
+    <div class="kicker">PORTFOLIO · COMPUTER VISION</div>
+    <h1>이안류 긴급 알리미</h1>
+    <div class="tag">해안 CCTV 이안류 구역 식별 및 입수자 동시 추적 시스템</div>
+  </div>
+  <div class="right">
+    <div class="proj">Project 2</div>
+    <a href="https://artaban125.github.io/rip-current-alert/">artaban125.github.io/rip-current-alert</a> <span class="muted">(소개·데모 영상)</span><br>
+    <a href="https://github.com/artaban125/rip-current-alert">github.com/artaban125/rip-current-alert</a> <span class="muted">(코드)</span>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 1. 개요 ===== -->
+  <section>
+    <h2><span class="no">01</span>프로젝트 개요</h2>
+    <div class="ov">
+      <div>
+        <p>초속 2~3m의 역류인 <b>이안류</b>는 골든타임이 <b>4분</b>에 불과합니다(최근 5년 연안 익수 사망 307명). 기존 감시는 이안류 발생 여부만 탐지해 위험 구역 내 사람을 식별하지 못하므로, CCTV로 <b>이안류와 입수자를 동시 탐지</b>해 안전요원에게 즉시 알리는 시스템을 구현했습니다.</p>
+        <dl class="meta">
+          <dt>과정</dt><dd>K-Digital Training CV 과정 팀 프로젝트 · 팀 비버즈 4인 · 2026.09</dd>
+          <dt>역할</dt><dd><b>데이터셋 구축 · 이안류 탐지 모델 학습 · C# 관제 콘솔</b></dd>
+          <dt>기술</dt><dd>YOLO11 · PyTorch · SAHI · ONNX Runtime · C# WPF · Firebase</dd>
+        </dl>
+        <div class="kpis">
+          <div class="kpi"><div class="v">+80.4%</div><div class="l">미지 해변 Recall<br>0.2031 → 0.3664</div></div>
+          <div class="kpi"><div class="v">11,460장</div><div class="l">정제 Dataset v2<br>(7개 해변)</div></div>
+          <div class="kpi"><div class="v">0.7526</div><div class="l">이안류 검증<br>mAP50 (YOLO11m)</div></div>
+          <div class="kpi"><div class="v">30 FPS</div><div class="l">실시간 관제<br>위험 시 3초 내 알림</div></div>
+        </div>
+      </div>
+      <div class="figure">
+        <div class="shot"><img src="rip-console.png" style="object-position:100% 50%" alt="이안류 및 수영객 AI 실시간 관제 콘솔"><div class="ovcap">실시간 관제 · 이안류 구역(RIP)과 위험 입수자(DANGER) 동시 탐지</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 결과 ===== -->
+  <section>
+    <h2><span class="no">02</span>프로젝트 결과</h2>
+    <div class="flow res">
+      <div class="step mine"><span class="who">담당</span><div class="n">DATASET</div><div class="rv">11,460장</div><div class="d">누수·중복 제거 Dataset v2 (미지 해변 400장 격리)</div></div>
+      <div class="step mine"><span class="who">담당</span><div class="n">이안류 탐지</div><div class="rv">R 0.3664</div><div class="d">YOLO11m 미지 해변 Recall +80.4% · mAP50 0.7526</div></div>
+      <div class="step"><div class="n">입수자 탐지</div><div class="rv">0.9067</div><div class="d">mAP50, 1280 학습 + SAHI 원거리 소형 객체 검출</div></div>
+      <div class="step"><div class="n">실시간 관제</div><div class="rv">30 FPS</div><div class="d">원본 영상 실시간 추론, C# WPF 60fps 렌더링</div></div>
+      <div class="step"><div class="n">긴급 알림</div><div class="rv">3초 이내</div><div class="d">위험 판정 후 FCM으로 안전요원 앱 스냅샷 전송</div></div>
+    </div>
+    <div class="proc">
+      <div>
+        <h3>이안류 탐지 모델 비교 (Dataset v2 동일 조건)</h3>
+        <table class="fix">
+          <tr><th>모델</th><th>검증 mAP50</th><th>미지 mAP50</th><th>미지 Recall</th><th>F1</th></tr>
+          <tr><td>YOLO11s (9.4M)</td><td>0.7508</td><td>0.2336</td><td>0.3046</td><td>0.3909</td></tr>
+          <tr><td>YOLO11m (20.1M) ★</td><td><b>0.7526</b></td><td><b>0.2546</b></td><td><span class="hl">0.3664</span></td><td><b>0.4023</b></td></tr>
+          <tr><td>YOLO11x (56.9M)</td><td>0.7380</td><td>0.0880</td><td>0.0662</td><td>0.1197</td></tr>
+        </table>
+        <p style="margin-top:1.2mm;font-size:7.5pt">대형 모델(11x)은 해안 배경 과적합으로 일반화가 하락했고, <b>YOLO11m이 전 지표 1위</b>를 기록해 최종 배포 모델로 선정했습니다.</p>
+      </div>
+      <div>
+        <h3>문제 해결 및 성능 개선 요약</h3>
+        <table class="fix">
+          <tr><th>문제</th><th>조치 → 결과</th></tr>
+          <tr><td>높은 검증 점수 대비 낮은 실전 Recall (0.2031)</td><td>15초 샘플링 + GroupKFold 시공간 분할 → Recall <span class="hl">0.3664</span></td></tr>
+          <tr><td>세그멘테이션 수렴 실패 (mask mAP50 0.0042)</td><td>BBox 객체 탐지로 전환 → 검증 mAP50 <span class="hl">0.7526</span></td></tr>
+          <tr><td>원거리 소형 입수자 미탐지</td><td>소형 객체 재정제 + SAHI 적용 → mAP50 <span class="hl">0.9067</span></td></tr>
+          <tr><td>파도 거품 오탐으로 인한 알림 폭주</td><td>3프레임 · 220px · 12초 쿨다운 4단계 필터로 중복 억제</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 나의 참여 ===== -->
+  <section>
+    <h2><span class="no">03</span>나의 참여 내용</h2>
+    <div class="mine-grid">
+      <div class="cards">
+        <div class="card">
+          <h3>① Dataset v2 구축 <span class="m">279,151장 → 11,460장 · 7개 해변</span></h3>
+          <ul>
+            <li>무작위 분할로 동일 카메라·시간대 프레임이 섞여 <b>검증 mAP50 0.7410에도 미지 해변 Recall이 0.2031</b>로 급락하는 데이터 누수 원인 규명</li>
+            <li>15초 샘플링 · 시공간 <b>GroupKFold 분할</b> · 주간 고화질 선별 · 스페인 해변 결합(OBB→HBB)으로 정제하고, 파도 오탐 방지용 배경 20% 편성</li>
+            <li>Train 9,810 / Val 1,250 / 완전 격리된 <b>미지 해변 Test 400장</b>(낙산·대천) 데이터셋 구성</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>② 이안류 탐지 학습과 모델 선정 <span class="m">YOLO11 s · m · x</span></h3>
+          <ul>
+            <li>유체 경계가 모호한 마스크 라벨 학습이 붕괴(mask mAP50 0.0042)하여 BBox 탐지로 태스크 전환</li>
+            <li>동일 데이터셋으로 s·m·x 비교 실험을 수행해, 배경 과적합이 없는 최적 균형점인 <b>YOLO11m</b> 선정</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>③ 최종 모델 검증 및 관제 콘솔 개발 <span class="m">미지 해변 Recall 1위</span></h3>
+          <ul>
+            <li>YOLO11m 검증 mAP50 <b>0.7526</b>, 미지 해변 Recall <b>0.3664</b>(+80.4%) · F1 0.4023 달성</li>
+            <li>듀얼 ONNX 모델 추론 및 위험 알림을 처리하는 C# WPF 실시간 관제 콘솔 개발</li>
+          </ul>
+        </div>
+      </div>
+      <div class="side">
+        <div class="shot"><img src="rip-data.png" alt="AI Hub 해운대 CCTV와 스페인 발레아레스 해변 CCTV 데이터"></div>
+        <div class="cap">국내 AI Hub(해운대) + 스페인 발레아레스 해변 결합</div>
+        <div class="bars">
+          <div class="bt">미지 해변 Recall (낙산·대천 400장)</div>
+          <div class="bar"><span class="bl">1차 v8m (무작위)</span><span class="track"><span class="fill dim" style="width:55.4%"></span></span><span class="bv">0.2031</span></div>
+          <div class="bar"><span class="bl">YOLO11s (9.4M)</span><span class="track"><span class="fill dim" style="width:83.1%"></span></span><span class="bv">0.3046</span></div>
+          <div class="bar"><span class="bl"><b>YOLO11m (20.1M)</b></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="bv"><b>0.3664</b></span></div>
+          <div class="bar"><span class="bl">YOLO11x (56.9M)</span><span class="track"><span class="fill dim" style="width:18.1%"></span></span><span class="bv">0.0662</span></div>
+        </div>
+        <div class="lesson"><b>배운 점</b> — 모델 크기보다 <b>데이터 누수 차단과 분할 설계</b>가 실전 일반화 성능을 결정한다.</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>이안류 긴급 알리미 · 팀 비버즈</span><span>미지 해변 = 학습·검증에서 완전히 격리한 낙산·대천 400장</span></footer>
+</div>
+
+<!-- ==================== PAGE 4 : PROJECT 3 (Restaurant Survival) ==================== -->
+<div class="page">
+<header>
+  <div>
+    <div class="kicker">PORTFOLIO · TABULAR ML &amp; DATA SERVICE</div>
+    <h1>Restaurant Survival</h1>
+    <div class="tag">서울시 인허가 공공데이터 기반 음식점 1·3·5년 생존율 예측 서비스</div>
+  </div>
+  <div class="right">
+    <div class="proj">Project 3</div>
+    <a href="https://github.com/artaban125/restaurant_survival">github.com/artaban125/restaurant_survival</a> <span class="muted">(코드·명세)</span>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 1. 개요 ===== -->
+  <section>
+    <h2><span class="no">01</span>프로젝트 개요</h2>
+    <div class="ov" style="grid-template-columns: 1fr 90mm; align-items: center;">
+      <div>
+        <p>외식업 예비 창업자가 상권·업종·매장 규모에 따른 폐업 리스크를 사전에 가늠할 수 있도록, 서울시 일반음식점 인허가 공공데이터(<b>537,186건 · 39컬럼</b>)를 정제해 <b>1·3·5년 생존 확률을 예측하고 동일 구·동·업종의 DB 실측 평균 생존율과 비교</b>하는 E2E 웹 서비스를 구현했습니다.</p>
+        <dl class="meta">
+          <dt>과정</dt><dd>K-Digital Training ML 과정 팀 프로젝트 · 2026.08</dd>
+          <dt>역할</dt><dd><b>데이터 전처리·모델 비교 검증 · FastAPI/SQLite 백엔드 · 서비스 통합</b></dd>
+          <dt>기술</dt><dd>Python · Scikit-learn · Random Forest · FastAPI · Pydantic · SQLite · SQLAlchemy · Streamlit · Plotly</dd>
+        </dl>
+        <div class="kpis">
+          <div class="kpi"><div class="v">53.7만건</div><div class="l">원천 공공데이터<br>정제 및 라벨링</div></div>
+          <div class="kpi"><div class="v">7개 핵심</div><div class="l">Feature Importance<br>누적 실험 확정</div></div>
+          <div class="kpi"><div class="v">0.4756</div><div class="l">불균형 데이터 최적<br>F1-score (RF 선정)</div></div>
+          <div class="kpi"><div class="v">6개 API</div><div class="l">FastAPI + ORM<br>하이브리드 추론</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="shot" style="position:static; border:none; box-shadow:none; background:transparent;"><img src="restaurant-ui.png" style="width:100%; height:auto; object-fit:contain; display:block;" alt="Restaurant Survival Streamlit 대시보드 화면"></div>
+        <div class="cap" style="margin-top:1mm;">매장 조건 입력 → 1·3·5년 예측 생존율 및 DB 실측 표본 비교</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 결과 ===== -->
+  <section>
+    <h2><span class="no">02</span>프로젝트 결과</h2>
+    <div class="flow res">
+      <div class="step mine"><span class="who">담당</span><div class="n">DATA PIPELINE</div><div class="rv">537,186건</div><div class="d">2000년 이후 필터링·결측 정제·1·3·5년 라벨 생성</div></div>
+      <div class="step mine"><span class="who">담당</span><div class="n">FEATURE 선정</div><div class="rv">7개 변수</div><div class="d">Gain 중요도 순 5→9개 누적 실험으로 최적화</div></div>
+      <div class="step mine"><span class="who">담당</span><div class="n">MODEL 선정</div><div class="rv">F1 0.4756</div><div class="d">불균형 편향 차단, Random Forest 최종 채택</div></div>
+      <div class="step mine"><span class="who">담당</span><div class="n">DB &amp; API</div><div class="rv">하이브리드</div><div class="d">3계층 ORM 인덱싱 + 인메모리 통계 매칭</div></div>
+      <div class="step"><div class="n">UI 시각화</div><div class="rv">듀얼 차트</div><div class="d">ML 예측 추세 vs 동일 상권·업종 실측 통계</div></div>
+    </div>
+    <div class="proc">
+      <div>
+        <h3>분류 모델 비교 검증 (핵심 7개 피처 동일 조건)</h3>
+        <table class="fix">
+          <tr><th>모델</th><th>Accuracy</th><th>F1-score</th><th>선정 판단</th></tr>
+          <tr><td>Random Forest ★</td><td>0.5606</td><td><span class="hl">0.4756</span></td><td><b>균형 잡힌 정밀도·재현율 (최종 채택)</b></td></tr>
+          <tr><td>Logistic Regression</td><td>0.5724</td><td>0.4548</td><td>선형 경계 한계로 비선형 상권 패턴 열세</td></tr>
+          <tr><td>Gradient Boosting</td><td>0.6776</td><td>0.0658</td><td>다수 클래스 편향으로 소수 클래스 탐지 실패</td></tr>
+        </table>
+        <p style="margin-top:1.2mm;font-size:7.5pt">클래스 불균형 환경에서 Accuracy 착시를 배제하고, <b>F1-score 1위(0.4756)인 Random Forest</b>(`class_weight="balanced"`)를 1·3·5년 모델로 채택했습니다.</p>
+      </div>
+      <div>
+        <h3>엔지니어링 최적화 및 아키텍처 요약</h3>
+        <table class="fix">
+          <tr><th>과제</th><th>해결 → 효과</th></tr>
+          <tr><td>과다 컬럼(39개) 및 노이즈</td><td>29개 제거 + Gain 순 누적 검증 → <b>핵심 7개 피처</b> 확정</td></tr>
+          <tr><td>대용량 상권·경쟁점 집계 지연</td><td>`Gu-Dong-Business` 3계층 복합 인덱스 + 인메모리 필터링</td></tr>
+          <tr><td>사용자 입력 오류·SQL 보안</td><td>Pydantic 범위 검증(422 차단) + ORM Parameterized Query</td></tr>
+          <tr><td>단일 예측 확률의 해석 한계</td><td>동일 구·동·업종 <b>DB 실측 표본 평균 그래프</b> 병렬 제공</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 나의 참여 ===== -->
+  <section>
+    <h2><span class="no">03</span>나의 참여 내용</h2>
+    <div class="mine-grid">
+      <div class="cards">
+        <div class="card">
+          <h3>① 공공데이터 정제 및 피처 엔지니어링 <span class="m">537,186건 → 7개 피처</span></h3>
+          <ul>
+            <li>2000년 이후 인허가 데이터 추출, 지번주소 파싱(`구`·`동`), 파생변수(`총종사자수`, `동종업체수`, `면적당종사자수`) 및 1·3·5년 생존 이진 라벨 구축</li>
+            <li>Gain 기준 Feature Importance 순위에 따라 변수를 5개에서 9개까지 누적 실험하여 <b>최적 7개 입력 피처</b> 도출</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>② 불균형 데이터 모델 비교 및 추론 파이프라인 <span class="m">1·3·5년 모델 직렬화</span></h3>
+          <ul>
+            <li>Random Forest, Gradient Boosting, Logistic Regression 비교 평가 후 F1-score 기준 <b>Random Forest</b> 선정 및 `joblib` 파이프라인 직렬화</li>
+            <li>학습 전처리(`ColumnTransformer`)와 추론 입력 스키마를 단일 파이프라인으로 결합해 서빙 정합성 보장</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>③ FastAPI · SQLAlchemy 하이브리드 백엔드 및 통합 <span class="m">6개 REST API</span></h3>
+          <ul>
+            <li>`Gu(1):Dong(N):Business(N)` 3계층 SQLite ORM 모델 및 4종 복합 인덱스 설계, 실시간 영업 중 동종업체수 동적 집계</li>
+            <li>과거 상권 통계는 서버 기동 시 인메모리 DataFrame으로 매칭해 응답 속도를 높이고, Streamlit 대시보드와 E2E 연동</li>
+          </ul>
+        </div>
+      </div>
+      <div class="side">
+        <div class="shot"><img src="restaurant-fi.png" alt="1년 이내 생존 예측 Feature Importance (Gain 기준)"></div>
+        <div class="cap">Gain 기준 Feature Importance (동·면적·업태·동종업체수 순)</div>
+        <div class="lesson"><b>배운 점</b> — 불균형 데이터에서는 <b>적합한 평가 지표(F1) 선정과 실측 통계 병렬 제시</b>가 서비스 신뢰도를 높인다.</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span>Restaurant Survival · 서울시 음식점 생존율 예측 서비스</span><span>공공데이터포털 서울시 일반음식점 인허가 537,186건 기반</span></footer>
+</div>
+
+</body>
+</html>
