@@ -670,6 +670,7 @@
   .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
   .vid figcaption { font-size: 13.5px; color: var(--sub); margin-top: 10px; line-height: 1.55; }
   @media (max-width: 900px) { .vids { grid-template-columns: 1fr; } }
+  .vid-single { max-width: 1000px; }
 </style>
 </head>
 <body>
@@ -900,6 +901,11 @@
             <div class="cap">총액이 틀린 송장: 원문 대조 뷰어 · 검산 경고 · 쉬운 해설</div>
           </div>
         </div>
+        <h3 class="vids-title">시연 영상</h3>
+        <figure class="vid vid-single">
+          <video controls preload="metadata" playsinline poster="https://artaban125.github.io/TradePilot/images/poster-demo.jpg" aria-label="TradePilot 시연 영상"><source src="https://artaban125.github.io/TradePilot/video/tradepilot-demo.mp4" type="video/mp4"></video>
+          <figcaption>영문 송장을 불러와 검산 경고 · 쉬운 해설 · 할 일 · 송금 요청 메일까지 이어지는 흐름 · 2분 (소리 없음)</figcaption>
+        </figure>
       </section>
 
       <section>
