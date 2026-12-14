@@ -662,6 +662,14 @@
     .bar { grid-template-columns: 120px 1fr 56px; }
     .panel-footer { padding: 16px 22px; }
   }
+
+  /* 시연 영상 (페이지 안에서 재생) */
+  .vids-title { margin-top: 56px; }
+  .vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .vid { margin: 0; }
+  .vid video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+  .vid figcaption { font-size: 13.5px; color: var(--sub); margin-top: 10px; line-height: 1.55; }
+  @media (max-width: 900px) { .vids { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -1148,6 +1156,21 @@
               <span class="zoom-badge">클릭해 확대</span>
             </div>
             <div class="cap">실시간 관제 · 이안류 구역(RIP)과 위험 입수자(DANGER) 동시 탐지</div>
+            <h3 class="vids-title">시연 영상</h3>
+            <div class="vids">
+              <figure class="vid">
+                <video controls preload="metadata" playsinline poster="https://artaban125.github.io/rip-current-alert/images/poster-desktop-console.jpg" aria-label="데스크톱 관제 콘솔 시연 영상"><source src="https://artaban125.github.io/rip-current-alert/video/desktop-console.mp4" type="video/mp4"></video>
+                <figcaption><b>데스크톱 관제 콘솔</b> (C# WPF · ONNX) — 실시간 탐지와 위험 구역 침범 스냅샷 · 3분 32초</figcaption>
+              </figure>
+              <figure class="vid">
+                <video controls preload="metadata" playsinline poster="https://artaban125.github.io/rip-current-alert/images/poster-web-console.jpg" aria-label="웹 관제 콘솔 시연 영상"><source src="https://artaban125.github.io/rip-current-alert/video/web-console.mp4" type="video/mp4"></video>
+                <figcaption><b>웹 관제 콘솔</b> (Streamlit) — 위험 등급 표시와 긴급 경보 순간 캡처 · 1분 20초</figcaption>
+              </figure>
+              <figure class="vid">
+                <video controls preload="metadata" playsinline poster="https://artaban125.github.io/rip-current-alert/images/poster-alert-app.jpg" aria-label="안드로이드 알림 앱 시연 영상"><source src="https://artaban125.github.io/rip-current-alert/video/alert-app.mp4" type="video/mp4"></video>
+                <figcaption><b>안드로이드 알림 앱</b> (Kotlin · FCM) — 긴급 판정 시 안전요원 스마트폰 알림 · 1분 2초</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
