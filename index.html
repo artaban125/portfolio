@@ -562,6 +562,106 @@
     .kpis { grid-template-columns: repeat(2, 1fr); }
     .proj-header .right { text-align: left; }
   }
+
+  /* ---------- 웹용 여유 배치 (A4 길이 제한 없음) ---------- */
+  body { font-size: 16px; line-height: 1.75; }
+  .topbar-inner, .wrap { max-width: 1200px; }
+  .wrap { margin: 32px auto 72px; padding: 0 24px; }
+  .panel-body { padding: 48px 56px 64px; }
+  section { margin-bottom: 88px; }
+  h2 { font-size: 23px; gap: 12px; padding-bottom: 14px; margin-bottom: 32px; }
+  h2 .no { font-size: 13px; padding: 3px 10px; }
+  h3 { font-size: 17px; margin-bottom: 14px; }
+  li { margin-bottom: 10px; }
+  li::before { top: 11px; }
+
+  /* 개요: 글 → 핵심 수치 → 큰 화면 순서로 위아래 배치 */
+  .ov { grid-template-columns: 1fr; gap: 48px; }
+  .ov p { font-size: 17px; line-height: 1.85; margin-bottom: 18px; max-width: 940px; }
+  .meta { grid-template-columns: 64px 1fr; row-gap: 12px; font-size: 15px; margin: 28px 0 36px; max-width: 1000px; }
+  .kpis { gap: 18px; }
+  .kpi { padding: 24px 12px; border-radius: 14px; }
+  .kpi .v { font-size: 27px; }
+  .kpi .l { font-size: 13.5px; line-height: 1.5; margin-top: 8px; }
+
+  /* 화면 이미지: 원래 크기 이내에서 가운데 정렬 */
+  .shot { width: fit-content; max-width: 100%; margin: 0 auto; }
+  .shot img { width: auto; max-width: 100%; }
+  .cap { font-size: 14px; max-width: 900px; margin: 12px auto 0; }
+  .cap + .shot { margin-top: 48px; }
+
+  /* 결과 */
+  .flow.res { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin-bottom: 64px; }
+  .step { padding: 24px 20px 20px; border-radius: 14px; }
+  .step .n { font-size: 13px; }
+  .step .rv { font-size: 25px; margin: 8px 0; }
+  .step .d { font-size: 13.5px; line-height: 1.6; }
+  .proc { grid-template-columns: 1fr; gap: 64px; }
+  .pg { padding: 24px 28px; border-radius: 14px; }
+  .pl { font-size: 13.5px; margin: 22px 0 10px; }
+  .pbar { grid-template-columns: 150px 1fr 130px; gap: 16px; font-size: 14.5px; margin-bottom: 12px; }
+  .pbar .tr { height: 12px; }
+  .pbar .v { font-size: 14px; }
+  .fix { font-size: 15px; }
+  .fix th { font-size: 13.5px; padding: 12px 16px; }
+  .fix td { padding: 14px 16px; line-height: 1.6; }
+
+  /* 나의 참여: 카드 2열 → 화면·그래프 → 배운 점 */
+  .mine-grid { grid-template-columns: 1fr; gap: 64px; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .cards .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .card { padding: 24px 28px; border-radius: 0 14px 14px 0; }
+  .card h3 { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 14px; }
+  .card h3 .m { font-size: 13px; white-space: normal; }
+  .card li { font-size: 15px; line-height: 1.7; margin-bottom: 10px; }
+  .bars { max-width: 760px; margin: 48px auto 0; padding: 24px 28px; }
+  .bars .bt { font-size: 14.5px; margin-bottom: 14px; }
+  .bar { grid-template-columns: 170px 1fr 64px; gap: 14px; font-size: 14px; margin-bottom: 10px; }
+  .lesson { margin-top: 48px; padding: 22px 28px; font-size: 16px; border-radius: 14px; }
+  .panel-footer { padding: 18px 56px; font-size: 13px; }
+
+  /* 프로젝트 머리말 · 첫 화면 */
+  .proj-header { padding: 44px 56px; }
+  .proj-header h1 { font-size: 34px; }
+  .proj-header .tag { font-size: 16.5px; margin-top: 10px; }
+  .cv-banner { padding: 36px 56px 56px; }
+  .cv-head { padding: 0 56px; }
+  .callout { margin: 36px 56px 0; padding: 20px 24px; font-size: 16.5px; }
+  .cv-body { grid-template-columns: 290px 1fr; gap: 56px; padding: 48px 56px 0; }
+  .side-blk { margin-bottom: 36px; }
+  .contact { row-gap: 12px; font-size: 14.5px; }
+  .tags { gap: 8px; }
+  .tl-s { font-size: 14.5px; }
+  .tl-s .it { margin-bottom: 18px; }
+  .about p { font-size: 16px; line-height: 1.85; margin-bottom: 16px; }
+  .career.clean { gap: 16px; }
+  .career.clean .job { padding-bottom: 16px; }
+  .career.clean .ro { font-size: 14.5px; margin-top: 4px; }
+  .projs-head { padding: 24px 56px 8px; }
+  .projs3 { gap: 32px; padding: 16px 56px 56px; }
+  .pc .bd { padding: 24px 26px; }
+  .pc .one { font-size: 14.5px; line-height: 1.65; margin-bottom: 18px; }
+  .pc .mt { font-size: 14px; row-gap: 6px; margin-bottom: 20px; }
+  .pc .kp { gap: 10px; margin-bottom: 20px; }
+  .pc .kp div { padding: 12px 4px; }
+  .pc .kp .v { font-size: 17px; }
+  .pc .kp .l { font-size: 12px; }
+
+  @media (max-width: 900px) {
+    .panel-body { padding: 32px 22px 44px; }
+    section { margin-bottom: 64px; }
+    .cards { grid-template-columns: 1fr; }
+    .proj-header, .cv-banner { padding-left: 22px; padding-right: 22px; }
+    .cv-head { padding: 0 22px; }
+    .callout { margin: 24px 22px 0; }
+    .cv-body { grid-template-columns: 1fr; padding: 32px 22px 0; }
+    .projs-head { padding: 20px 22px 8px; }
+    .projs3 { grid-template-columns: 1fr; padding: 16px 22px 40px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .pbar { grid-template-columns: 110px 1fr 100px; }
+    .bar { grid-template-columns: 120px 1fr 56px; }
+    .panel-footer { padding: 16px 22px; }
+  }
 </style>
 </head>
 <body>
@@ -667,11 +767,11 @@
       </div>
     </div>
 
-    <div style="padding: 28px 34px 8px"><h2>Projects <span style="font-size:13px;font-weight:500;color:var(--sub);margin-left:auto;">카드를 클릭하면 상세 페이지로 바로 이동합니다</span></h2></div>
+    <div class="projs-head"><h2>Projects <span style="font-size:13px;font-weight:500;color:var(--sub);margin-left:auto;">카드를 클릭하면 상세 페이지로 바로 이동합니다</span></h2></div>
     <div class="projs3">
       <div class="pc">
         <div class="im" onclick="showTab('tp')">
-          <img src="tp-card-680.jpg" srcset="tp-card-340.jpg 340w, tp-card-680.jpg 680w, tp-card-1020.jpg 1020w" sizes="(max-width: 900px) 100vw, 520px" style="object-position:50% 50%" alt="TradePilot 송장 분석 결과 화면">
+          <img src="tp-card-v2-680.jpg" srcset="tp-card-v2-340.jpg 340w, tp-card-v2-680.jpg 680w, tp-card-v2-1020.jpg 1020w" sizes="(max-width: 900px) 100vw, 520px" style="object-position:50% 50%" alt="TradePilot 첫 화면">
           <span class="no">PROJECT 1 · DOCUMENT AI</span>
         </div>
         <div class="bd">
@@ -767,7 +867,7 @@
     <div class="panel-body">
       <section>
         <h2><span class="no">01</span>프로젝트 개요</h2>
-        <div class="ov" style="grid-template-columns: 1fr 1.25fr;">
+        <div class="ov">
           <div>
             <p>영문 송장·발주서(PDF·스캔·사진)를 한 장 올리면 <b>VLM이 거래정보를 JSON으로 추출</b>하고, <b>코드가 금액을 검산</b>한 뒤, 무역 용어집 RAG로 용어를 고정해 번역하고 <b>LLM이 쉬운 한글 해설과 부서별 할 일</b>을 만드는 서비스입니다.</p>
             <p>“이해는 AI에게, 검증은 코드에게”를 원칙으로 숫자는 LLM이 만들지 않게 했고, 모든 모델을 <b>사내 GPU 1대(RTX 4090)에서 4bit로 실행</b>해 외부 API 전송 없이 처리합니다.</p>
@@ -784,11 +884,11 @@
             </div>
           </div>
           <div>
-            <div class="shot" onclick="openLightbox('tp-result.jpg', '총액이 틀린 송장: 원문 대조 뷰어 · 오류 경고 · 쉬운 해설')">
-              <img src="tp-result.jpg" alt="총액 불일치 송장 분석 결과 화면">
+            <div class="shot" onclick="openLightbox('tp-result-v2.jpg', '총액이 틀린 송장: 원문 대조 뷰어 · 검산 경고 · 쉬운 해설')">
+              <img src="tp-result-v2.jpg" alt="총액 불일치 송장 분석 결과 화면">
               <span class="zoom-badge">클릭해 확대</span>
             </div>
-            <div class="cap">총액이 틀린 송장: 원문 대조 뷰어 · 오류 경고 · 쉬운 해설</div>
+            <div class="cap">총액이 틀린 송장: 원문 대조 뷰어 · 검산 경고 · 쉬운 해설</div>
           </div>
         </div>
       </section>
@@ -868,16 +968,16 @@
             </div>
           </div>
           <div>
-            <div class="shot" onclick="openLightbox('tp-po-todo.jpg', '사진으로 찍은 발주서: 요청 문장에서 부서별 할 일 추출')">
-              <img src="tp-po-todo.jpg" alt="발주서 사진 분석 후 할 일과 확인할 것 화면">
+            <div class="shot" onclick="openLightbox('tp-todo-v2.jpg', '할 일: 금액이 틀린 송장은 \'금액 확인 뒤 송금하기\'로 바뀌고, 근거 항목과 기한(D-12)을 함께 표시')">
+              <img src="tp-todo-v2.jpg" alt="송장 분석 후 할 일 화면">
               <span class="zoom-badge">클릭해 확대</span>
             </div>
-            <div class="cap">사진으로 찍은 발주서: 요청 문장에서 부서별 할 일 추출</div>
-            <div class="shot" style="margin-top:14px" onclick="openLightbox('tp-archive.jpg', '문서 보관함: 남은 할 일 · 기한 임박 · 확인 필요 문서')">
-              <img src="tp-archive.jpg" alt="문서 보관함 화면">
+            <div class="cap">할 일: 금액이 틀린 송장은 '금액 확인 뒤 송금하기'로 바뀌고, 근거 항목과 기한(D-12)을 함께 표시</div>
+            <div class="shot" onclick="openLightbox('tp-archive-v2.jpg', '무역 문서 보관함: 남은 할 일 · 기한 7일 이내 · 검산 오류 문서')">
+              <img src="tp-archive-v2.jpg" alt="무역 문서 보관함 화면">
               <span class="zoom-badge">클릭해 확대</span>
             </div>
-            <div class="cap">문서 보관함: 남은 할 일 · 기한 임박 · 확인 필요 문서</div>
+            <div class="cap">무역 문서 보관함: 남은 할 일 · 기한 7일 이내 · 검산 오류 문서</div>
             <div class="lesson"><b>배운 점</b> — 생성형 AI에 모두 맡기지 않고 <b>숫자와 규칙은 코드가 검증</b>하도록 역할을 나눌 때 실무에서 믿을 수 있는 서비스가 된다.</div>
           </div>
         </div>
@@ -904,7 +1004,7 @@
     <div class="panel-body">
       <section>
         <h2><span class="no">01</span>프로젝트 개요</h2>
-        <div class="ov" style="grid-template-columns: 1fr 1.25fr;">
+        <div class="ov">
           <div>
             <p>“운동 끝나고 단백질 많고 5천원 이하로”처럼 <b>한 문장</b>을 입력하면 LLM이 영양·예산 조건을 추출하고, 추천 엔진이 최대 <b>63,832개</b> 조합을 평가해 <b>CU 상품 Top 5와 영양 합계</b>를 제안하는 서비스입니다.</p>
             <dl class="meta">
